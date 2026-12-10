@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// The address is split here and joined by the script below, so the built
+// HTML never contains a scrapable "user@domain" string.
+const emailUser = 'contact';
+const emailDomain = 'lgroth.dev';
+---
+
+<Layout>
+	<main>
+		<section class="contact">
+			<p class="eyebrow">Contact</p>
+			<h1>Get in touch</h1>
+
+			<ul class="links">
+				<li class="row">
+					<span class="label">Email</span>
+					<span class="value">
+						<a id="email" data-u={emailUser} data-d={emailDomain}>
+							{emailUser} [at] {emailDomain.replace('.', ' [dot] ')}
+						</a>
+						<button id="copy-email" class="copy" type="button" hidden>Copy</button>
+					</span>
+				</li>
+				<li class="row">
+					<span class="label">LinkedIn</span>
+					<a class="value" href="https://www.linkedin.com/in/lilygroth" target="_blank" rel="noopener noreferrer">
+						in/lilygroth
+					</a>
+				</li>
+				<li class="row">
+					<span class="label">GitHub</span>
+					<a class="value" href="https://github.com/cmajorix" target="_blank" rel="noopener noreferrer">
+						cmajorix
+					</a>
+				</li>
+				<li class="row">
+					<span class="label">Resume</span>
+					<a class="value" href="/Resume_Public.pdf" download="Lily_Groth_Resume.pdf">Download PDF</a>
+				</li>
+			</ul>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	const link = document.getElementById('email') as HTMLAnchorElement;
+	const copy = document.getElementById('copy-email') as HTMLButtonElement;
+	const address = `${link.dataset.u}@${link.dataset.d}`;
+
+	link.href = `mailto:${address}`;
+	link.textContent = address;
+
+	// Not every visitor has a mail app set up, so offer a one-click copy too.
+	if (navigator.clipboard) {
+		copy.hidden = false;
+		let reset: number | undefined;
+		copy.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(address);
+				copy.textContent = 'Copied';
+			} catch {
+				copy.textContent = 'Copy failed';
+			}
+			clearTimeout(reset);
+			reset = window.setTimeout(() => (copy.textContent = 'Copy'), 2000);
+		});
+	}
+</script>
+
+<style>
+	.contact {
+		box-sizing: border-box;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		max-width: 40rem;
+		padding: calc(var(--nav-h) + 2rem) 5vw 4rem;
+		margin-inline: auto;
+		color: #111;
+	}
+
+	.eyebrow {
+		margin: 0 0 1rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #777;
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(2rem, 5vw, 3.25rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+	}
+
+	.body {
+		margin: 0 0 2.5rem;
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: #444;
+	}
+
+	.links {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid #e5e5e5;
+	}
+
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		min-height: 3.75rem;
+		border-bottom: 1px solid #e5e5e5;
+		font-size: 1.1rem;
+	}
+
+	.label {
+		flex: 0 0 6rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #777;
+	}
+
+	.value {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	a {
+		color: #111;
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-color: #ccc;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 150ms ease;
+	}
+
+	a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	a:focus-visible,
+	.copy:focus-visible {
+		outline: 3px solid #111;
+		outline-offset: 3px;
+	}
+
+	.copy {
+		padding: 0.35em 0.9em;
+		border: 1.5px solid #111;
+		border-radius: 999px;
+		background: none;
+		color: #111;
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 150ms ease;
+	}
+
+	.copy:hover {
+		background: #f0f0f0;
+	}
+
+	@media (max-width: 767px) {
+		.row {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.35rem;
+			padding-block: 0.9rem;
+		}
+
+		.label {
+			flex: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		a,
+		.copy {
+			transition: none;
+		}
+	}
+</style>
