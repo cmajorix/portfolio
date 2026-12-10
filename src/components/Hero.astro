@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from "astro:assets";
+import Icon from "./Icon.astro";
 import headshot from "../images/headshot-2000.png";
 import bgscroll from "../images/bgscroll.jpg";
 
@@ -29,8 +30,18 @@ const bg = await getImage({ src: bgscroll, format: "webp" });
     <h1>Hi, I'm Lily.</h1>
     <p class="tagline">CS @ Northwestern</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/Resume_Public.pdf" download="Lily_Groth_Resume.pdf">Download resume</a>
-      <a class="btn btn-secondary" href="/contact">Get in touch</a>
+      <a class="btn btn-primary" href="/Resume_Public.pdf" download="Lily_Groth_Resume.pdf">
+        <Icon name="download" />Resume
+      </a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/lilygroth" target="_blank" rel="noopener noreferrer">
+        <Icon name="linkedin" />LinkedIn
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/cmajorix" target="_blank" rel="noopener noreferrer">
+        <Icon name="github" />GitHub
+      </a>
+      <a class="btn btn-secondary" href="/contact">
+        <Icon name="mail" />Contact
+      </a>
     </div>
   </div>
 </section>
@@ -131,14 +142,29 @@ const bg = await getImage({ src: bgscroll, format: "webp" });
     opacity: 0.9;
   }
 
+  /* Four buttons don't fit one row in half the screen until it's wide, and
+     wrapping 3 + 1 looks lopsided, so: a 2×2 grid, one row on wide screens.
+     Each column is as wide as its widest button, so pairs line up. */
   .actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
     gap: 0.75rem;
     margin-top: 0.75rem;
   }
 
+  @media (min-width: 90rem) {
+    .actions {
+      grid-template-columns: repeat(4, max-content);
+    }
+  }
+
   .btn {
+    /* Same border on every button, so solid and outlined ones match in size. */
+    border: 2px solid white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
     padding: 0.8em 1.5em;
     border-radius: 999px;
     font-weight: 600;
