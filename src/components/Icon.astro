@@ -1,0 +1,23 @@
+---
+import { ICONS, type IconName } from "../lib/icons";
+
+interface Props {
+  name: IconName;
+}
+
+const { viewBox, paths } = ICONS[Astro.props.name];
+---
+
+<!-- Decorative: the button's text already says what it is. Sized by the
+     surrounding font and drawn in the surrounding text color. -->
+<svg class="icon" viewBox={viewBox} aria-hidden="true" fill="currentColor">
+  {paths.map((d) => <path d={d} />)}
+</svg>
+
+<style>
+  .icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+  }
+</style>

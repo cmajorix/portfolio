@@ -14,8 +14,10 @@ import projectimage from '../images/home_project.png';
 			id="projects"
 			title="Projects"
 			description="Software I've built at NU and on my own: CV research, hardware tinkering, and class projects."
-			buttonText="See projects"
-			buttonHref="/projects"
+			buttons={[
+				{ text: "See projects", href: "/projects" },
+				{ text: "GitHub", href: "https://github.com/cmajorix", icon: "github" },
+			]}
 			image={projectimage}
 			imageAlt="Lily Groth pointing at a matrix display, with software they developed for a Spotify listener's current status."
 			imageSide="right"
@@ -26,8 +28,7 @@ import projectimage from '../images/home_project.png';
 			id="sports"
 			title="Sports"
 			description="My work in the sports industry is shaped by researching CV technology in the classroom and managing equipment on the field."
-			buttonText="More info"
-			buttonHref="/about"
+			buttons={[{ text: "More info", href: "/about" }]}
 			image={fbimage}
 			imageAlt="Lily Groth holding the 2025 GameAbove Sports Bowl trophy."
 			imageSide="left"
@@ -37,8 +38,10 @@ import projectimage from '../images/home_project.png';
 			id="photo"
 			title="Photography"
 			description="Offline, I've been practicing photography since 2020. I've taken my camera to esports tournaments, bike rides, and all across the world."
-			buttonText="View gallery"
-			buttonHref="/photo"
+			buttons={[
+				{ text: "View gallery", href: "/photo" },
+				{ text: "Instagram", href: "https://www.instagram.com/groth.photo", icon: "instagram" },
+			]}
 			image={photoimage}
 			imageAlt="A photograph of the Swiss Alps taken by Lily Groth on the Stoos Ridge hike in Switzerland."
 			imageSide="right"
