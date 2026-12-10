@@ -24,8 +24,7 @@ const { transparentNav = false } = Astro.props;
 		<slot />
 
 		<script>
-			// Deterrent only: blocks right-click "Save image" and drag-to-desktop
-			// on images. Screenshots and dev tools still work.
+			// Blocks right-click "Save image" and drag-to-desktop for images.
 			for (const type of ['contextmenu', 'dragstart']) {
 				document.addEventListener(type, (e) => {
 					if (e.target instanceof HTMLImageElement) e.preventDefault();

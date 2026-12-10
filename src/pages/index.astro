@@ -13,11 +13,11 @@ import projectimage from '../images/home_project.png';
 		<SplitCard
 			id="projects"
 			title="Projects"
-			description="I bring ideas to life inside and outside of the classroom. See my creations from my time at Northwestern and side projects in domains I'm passionate about."
+			description="Software I've built at NU and on my own: CV research, hardware tinkering, and class projects."
 			buttonText="See projects"
 			buttonHref="/projects"
 			image={projectimage}
-			imageAlt="A matrix display for a Spotify listener's current status, developed by Lily Groth."
+			imageAlt="Lily Groth pointing at a matrix display, with software they developed for a Spotify listener's current status."
 			imageSide="right"
 			imagePosition="center"
 			imageLoading="eager"
@@ -25,8 +25,8 @@ import projectimage from '../images/home_project.png';
 		<SplitCard
 			id="sports"
 			title="Sports"
-			description="From day-to-day operations to analytics projects, I have a wide net of experience in the sports industry. Read more about my work."
-			buttonText="View gallery"
+			description="My work in the sports industry is shaped by researching CV technology in the classroom and managing equipment on the field."
+			buttonText="More info"
 			buttonHref="/about"
 			image={fbimage}
 			imageAlt="Lily Groth holding the 2025 GameAbove Sports Bowl trophy."
@@ -36,7 +36,7 @@ import projectimage from '../images/home_project.png';
 		<SplitCard
 			id="photo"
 			title="Photography"
-			description="Offline, I've been practicing photography since 2020. I've taken my camera to esports tournaments, bike rides, and all across the world. Come see my work here."
+			description="Offline, I've been practicing photography since 2020. I've taken my camera to esports tournaments, bike rides, and all across the world."
 			buttonText="View gallery"
 			buttonHref="/photo"
 			image={photoimage}
@@ -46,3 +46,18 @@ import projectimage from '../images/home_project.png';
 		/>
 	</main>
 </Layout>
+
+<style>
+	/* Wide screens, where the cards become centered panels (see SplitCard):
+	   space them out on a soft background so the white panels still have an
+	   edge against the page. */
+	@media (min-width: 90rem) {
+		main {
+			display: flex;
+			flex-direction: column;
+			gap: 3rem;
+			padding-bottom: 3rem;
+			background: #f2f2f3;
+		}
+	}
+</style>

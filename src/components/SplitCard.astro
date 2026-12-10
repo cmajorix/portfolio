@@ -47,7 +47,7 @@ const widths = [480, 800, 1200, 1600].filter((w) => w < maxWidth).concat(maxWidt
       alt={imageAlt}
       width={maxWidth}
       widths={widths}
-      sizes="(max-width: 767px) 100vw, 60vw"
+      sizes="(max-width: 767px) 100vw, (min-width: 1440px) 832px, 65vw"
       style={`object-position: ${imagePosition};${zoomFocus ? ` transform-origin: ${zoomFocus};` : ""}`}
       loading={imageLoading}
     />
@@ -226,6 +226,24 @@ const widths = [480, 800, 1200, 1600].filter((w) => w < maxWidth).concat(maxWidt
   .btn:focus-visible {
     outline: 3px solid #111;
     outline-offset: 3px;
+  }
+
+  /* Wide screens: stop growing with the window. Past this width a full-bleed
+     card is a screen-sized slab around a few lines of text, so the cards
+     become centered panels instead. The breakpoint leaves at least ~5rem
+     of page on each side of the 80rem card. */
+  @media (min-width: 90rem) {
+    .split-card {
+      width: 80rem;
+      margin-inline: auto;
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 40px rgb(0 0 0 / 0.12);
+    }
+
+    /* 6vw would keep growing; pin it to what 6vw is at the breakpoint. */
+    .content {
+      margin-inline: 5.4rem;
+    }
   }
 
   /* Mobile: image on top, white panel below with a diagonal top edge.
